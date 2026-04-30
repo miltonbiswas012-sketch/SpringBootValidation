@@ -6,8 +6,7 @@ import io.jsonwebtoken.security.Keys;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-import org.springframework.stereotype.Service;
-import org.validationdemo.dto.Customer;
+import org.validationdemo.entity.LoginEntity;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
@@ -24,7 +23,7 @@ public class AuthUtil {
         return Keys.hmacShaKeyFor(jwtSecretKey.getBytes(StandardCharsets.UTF_8));
     }
 
-    String generateAccessToken(Customer customer){
+    String generateAccessToken(LoginEntity customer){
         return Jwts.builder()
                 .subject(customer.getUsername())
                 .claim("userId", String.valueOf(customer.getId()))

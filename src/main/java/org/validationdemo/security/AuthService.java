@@ -8,6 +8,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.validationdemo.dto.*;
+import org.validationdemo.entity.LoginEntity;
 import org.validationdemo.repository.CustomerRepository;
 
 import java.util.Objects;
@@ -29,7 +30,7 @@ public class AuthService {
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(loginRequestDto.getUsername(), loginRequestDto.getPassword()));
 
-        Customer customer = (Customer) authentication.getPrincipal();
+        LoginEntity customer = (LoginEntity) authentication.getPrincipal();
 
         String token = authUtil.generateAccessToken(customer);
 
@@ -38,23 +39,23 @@ public class AuthService {
 
     public SignupResponseDto signup(SignUpRequestDto signupRequestDto) throws Exception {
 
-        Customer customer2 = customerRepository.findByUsername(signupRequestDto.getUsername()).orElse(null);
+        LoginEntity customer2 = customerRepository.findByUsername(signupRequestDto.getUsername()).orElse(null);
 
         if(Objects.nonNull(customer2)){
             throw new Exception("Customer already exists");
         }
 
-        Customer customer1 = new Customer();
+        LoginEntity logintable = new LoginEntity();
 
-        customer1.setUsername(signupRequestDto.getUsername());
-        customer1.setPassword(passwordEncoder.encode(signupRequestDto.getPassword()));
-        customer1.setEmail(signupRequestDto.getEmail());
+        logintable.setUsername(signupRequestDto.getUsername());
+        logintable.setPassword(passwordEncoder.encode(signupRequestDto.getPassword()));
+        logintable.setEmail(signupRequestDto.getEmail());
 
-        Customer customer = customerRepository.save(customer1);
+        LoginEntity loginTableResponse = customerRepository.save(logintable);
 
         SignupResponseDto signupResponseDto = SignupResponseDto.builder()
-                .id(customer.getId())
-                .username(customer.getUsername())
+                .id(loginTableResponse.getId())
+                .username(loginTableResponse.getUsername())
                 .build();
 
         return signupResponseDto;

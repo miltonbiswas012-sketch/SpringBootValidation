@@ -1,4 +1,4 @@
-package org.validationdemo.dto;
+package org.validationdemo.entity;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -11,11 +11,11 @@ import java.util.Collection;
 import java.util.List;
 
 @Entity
-@Table(name = "CUSTOMER")
+@Table(name = "LoginTable")
 @Data
 @AllArgsConstructor(staticName = "build")
 @NoArgsConstructor
-public class Customer implements UserDetails {
+public class LoginEntity implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;

@@ -33,6 +33,7 @@ public class ExceptionHandlerDemo {
         List<FieldError> fieldErrors = methodArgumentNotValidException.getFieldErrors();
 
 
+
         BindingResult bindingResult = methodArgumentNotValidException.getBindingResult();
         List<ObjectError> allErrors1 = bindingResult.getAllErrors();
         FieldError fieldError = bindingResult.getFieldError();

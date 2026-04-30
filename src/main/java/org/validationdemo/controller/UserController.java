@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.validationdemo.dto.*;
+import org.validationdemo.entity.LoginEntity;
 import org.validationdemo.exception.UserNotFoundException;
 import org.validationdemo.service.CustomerService;
 import org.validationdemo.service.UserService;
@@ -58,7 +59,7 @@ public class UserController {
     // using JWT token
 
     @GetMapping("/{name}")
-    public ResponseEntity<Customer> signup(@PathVariable("name") String userName) throws Exception {
+    public ResponseEntity<LoginEntity> signup(@PathVariable("name") String userName) throws Exception {
         return ResponseEntity.ok(customerService.getCustomer(userName));
     }
 
